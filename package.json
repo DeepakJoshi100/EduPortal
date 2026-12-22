@@ -1,0 +1,21 @@
+{
+  "name": "eduportal-ai-learning-platform",
+  "version": "1.0.0",
+  "description": "AI-Powered Educational Management, PDF Learning & Online Examination Portal (Supabase + Netlify)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "prepare:site": "node scripts/prepare.mjs",
+    "dev": "netlify dev",
+    "check": "node scripts/smoke.mjs",
+    "e2e": "node scripts/e2e.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "pdfjs-dist": "^4.7.76",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  }
+}

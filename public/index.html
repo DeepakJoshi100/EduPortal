@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduPortal — AI Learning & Examination Portal</title>
+  <meta name="description" content="Admin-controlled AI-powered educational platform: courses, PDF learning, AI study assistant and online examinations.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f46e5'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>E</text></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="landing">
+    <nav class="landing-nav">
+      <div class="brand"><span class="logo">E</span><span data-site-name>EduPortal</span></div>
+      <div class="row">
+        <button class="btn btn-ghost btn-sm" data-theme-toggle></button>
+        <a class="btn btn-outline btn-sm" href="/student">Student Login</a>
+        <a class="btn btn-primary btn-sm" href="/admin">Admin Login</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <span class="badge indigo mb-2">AI-Powered Education Platform</span>
+      <h1>Teach, test and track —<br><em>one secure portal</em> for your whole institute</h1>
+      <p>Admins manage courses, PDFs, students and AI-generated examinations. Students read online,
+         learn with an AI assistant built only on your material, and give exams — with every result saved permanently.</p>
+
+      <div class="portal-cards">
+        <a class="portal-card" href="/admin">
+          <div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Admin Portal</h3>
+          <p>Complete control — courses, PDF uploads with AI processing, student approvals, examinations, analytics and the download centre.</p>
+          <span class="btn btn-primary btn-sm">Open Admin Dashboard →</span>
+        </a>
+        <a class="portal-card student" href="/student">
+          <div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+          <h3>Student Portal</h3>
+          <p>Register, get approved, read assigned PDFs online, ask the AI study assistant, generate practice tests and view your performance.</p>
+          <span class="btn btn-success btn-sm">Open Student Portal →</span>
+        </a>
+      </div>
+    </header>
+
+    <section class="features">
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l1.9 5.7L19.6 9.6l-5.7 1.9L12 17.2l-1.9-5.7L4.4 9.6l5.7-1.9z"/></svg></div>
+        <h4>AI PDF Understanding</h4>
+        <p>Every uploaded PDF is analysed into chapters, topics, definitions and notes — the knowledge base for questions and answers.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+        <h4>Secure Online Exams</h4>
+        <p>AI-generated tests from your own material, timed exams with auto-save, auto-submit and instant AI evaluation with explanations.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg></div>
+        <h4>Approval-Based Access</h4>
+        <p>Students never self-activate. Registration requests are reviewed by the admin; courses are assigned per student. Full audit trail.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <h4>Protected PDFs</h4>
+        <p>Documents live in private cloud storage. Students get short-lived, server-issued viewing links — no permanent public URLs, no downloads.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+        <h4>Performance Analytics</h4>
+        <p>Course completion, test averages, strong and weak topics, progress over time — for every student and for the whole institute.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+        <h4>Download Centre</h4>
+        <p>Admins can export student records, results, question papers and answer keys — with password re-confirmation for sensitive downloads.</p>
+      </div>
+    </section>
+
+    <footer class="landing-foot">
+      <span data-site-name>EduPortal</span> · Secure cloud storage · Role-based access · Works on mobile, tablet &amp; desktop
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="js/theme-boot.js"></script>
+  <script type="module">
+    import { CFG, SITE_NAME, toggleTheme, icon } from './js/common.js';
+    document.querySelectorAll('[data-site-name]').forEach((n) => { n.textContent = SITE_NAME; });
+    document.title = `${SITE_NAME} — AI Learning & Examination Portal`;
+    const t = document.querySelector('[data-theme-toggle]');
+    t.innerHTML = icon(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon');
+    t.onclick = toggleTheme;
+  </script>
+</body>
+</html>
