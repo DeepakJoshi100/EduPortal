@@ -105,8 +105,8 @@ edu-portal/
 | `SUPABASE_SERVICE_ROLE_KEY` | ✅ | **Backend only** — powers all API functions |
 | `OPENAI_API_KEY` | optional | `sk-…` — upgrades AI to OpenAI quality. **Not required**: without it (or when OpenAI fails — no credits, rate limit) the built-in **offline engine** runs analysis, assistant, question generation and grading at zero cost |
 | `OPENAI_MODEL` | optional | default `gpt-4o-mini` |
-| `ADMIN_BOOTSTRAP_USER_ID` | ✅ once | First admin ID, e.g. `ADMIN001` |
-| `ADMIN_BOOTSTRAP_PASSWORD` | ✅ once | First admin password (change it right after first login) |
+| `ADMIN_BOOTSTRAP_USER_ID` | User ID for creating the first admin |
+| `ADMIN_BOOTSTRAP_PASSWORD` | Unique, strong password for creating the first admin |
 | `ADMIN_SESSION_SECRET` | recommended | `openssl rand -hex 32` — signs the admin session cookie |
 | `AUTH_EMAIL_DOMAIN` | optional | default `eduportal.local` (internal login e-mails; no mail is ever sent) |
 | `SITE_URL` / `SITE_NAME` | optional | origin + display name |

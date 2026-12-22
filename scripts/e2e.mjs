@@ -21,12 +21,17 @@ for (const line of readFileSync(new URL('../.env', import.meta.url), 'utf8').spl
   const i = l.indexOf('=');
   if (i > 0) env[l.slice(0, i)] = l.slice(i + 1);
 }
+const ADMIN_USER = env.ADMIN_BOOTSTRAP_USER_ID;
+const ADMIN_PASS = env.ADMIN_BOOTSTRAP_PASSWORD;
+if (!ADMIN_USER?.trim() || !ADMIN_PASS?.trim()) {
+  throw new Error('Set ADMIN_BOOTSTRAP_USER_ID and ADMIN_BOOTSTRAP_PASSWORD in .env before running E2E tests.');
+}
 const DOMAIN = env.AUTH_EMAIL_DOMAIN || 'eduportal.local';
 
 // ---- test hygiene: reset rate-limit windows so the suite is repeatable ----
 {
   const hyg = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false }, realtime: { transport: ws } });
-  const adminId = (env.ADMIN_BOOTSTRAP_USER_ID || 'ADMIN001').toLowerCase();
+  const adminId = ADMIN_USER.toLowerCase();
   await hyg.from('login_attempts').delete().eq('identifier', `admin:${adminId}`);
   await hyg.from('login_attempts').delete().like('identifier', 'register:%');
 }
@@ -76,8 +81,6 @@ async function sLogin(email, password) {
 // S1 — ADMIN AUTH (login, logout, verify, password change)
 // ============================================================================
 S('S1 · Admin authentication');
-const ADMIN_USER = env.ADMIN_BOOTSTRAP_USER_ID || 'ADMIN001';
-const ADMIN_PASS = env.ADMIN_BOOTSTRAP_PASSWORD || 'Admin123';
 
 let r = await post('/api/auth-admin', { action: 'login', userId: ADMIN_USER, password: 'definitely-wrong-1!' });
 T('wrong password rejected (401)', r.status === 401, `status=${r.status} ${J(r)}`);
@@ -126,8 +129,7 @@ T('no cookie after logout → 401', r.status === 401, `status=${r.status}`);
 r = await post('/api/auth-admin', { action: 'login', userId: ADMIN_USER, password: RUN_PASS });
 T('re-login works', r.status === 200 && r.json?.ok === true, J(r));
 ADMIN_COOKIE = r.cookie;
-// (documented password is restored in cleanup via a direct hash update —
-//  the API correctly refuses weak passwords like Admin123)
+// Cleanup restores the configured test password.
 
 // ============================================================================
 // S2 — SETTINGS

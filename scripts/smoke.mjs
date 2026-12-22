@@ -62,8 +62,8 @@ const h = hashPassword('Secret#Pass123');
 ok(h.startsWith('scrypt$'), 'scrypt hash format');
 ok(verifyPassword('Secret#Pass123', h) === true, 'password verifies');
 ok(verifyPassword('WrongPass123!', h) === false, 'wrong password rejected');
-const tok = signToken({ adm: 'ADMIN001' });
-ok(verifyToken(tok)?.adm === 'ADMIN001', 'session token round-trip');
+const tok = signToken({ adm: 'session-test-account' });
+ok(verifyToken(tok)?.adm === 'session-test-account', 'session token round-trip');
 ok(verifyToken(tok + 'x') === null, 'tampered token rejected');
 ok(verifyToken('garbage') === null, 'garbage token rejected');
 
