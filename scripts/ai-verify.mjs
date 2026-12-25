@@ -92,7 +92,13 @@ T('course id resolved', Boolean(courseId));
 
 // ---- 2) temporary enrollment for the demo student --------------------------
 S('2 · Study assistant (enrolled student, grounded answer)');
-const DEMO = 'STU-2026-0005', DEMO_PW = 'Student#123';
+// provision a throwaway student so no real account's password is touched
+const RUN = Date.now().toString(36).toUpperCase();
+const DEMO_DOB = '2006-11-02';
+r = await post('/api/admin', { action: 'student-create', fullName: `AI VERIFY ${RUN}`, dob: DEMO_DOB }, { cookie: ADMIN_COOKIE });
+const DEMO = r.json?.studentId;
+const DEMO_PW = r.json?.initialPassword || '02112006';
+T('temp demo student created', r.status === 200 && r.json?.ok && Boolean(DEMO), `status=${r.status} ${JSON.stringify(r.json).slice(0, 200)}`);
 r = await post('/api/admin', { action: 'assign-course', studentId: DEMO, courseId }, { cookie: ADMIN_COOKIE });
 T('demo student enrolled (temporary)', r.status === 200 && r.json?.ok, `status=${r.status} ${JSON.stringify(r.json)}`);
 
@@ -143,9 +149,18 @@ if (STOKEN) {
     const d = await post('/api/admin', { action: 'test-delete', testId: adminTestId }, { cookie: ADMIN_COOKIE });
     T('admin test removed', d.status === 200 || d.status >= 400, `status=${d.status}`);
   }
-  const u = await post('/api/admin', { action: 'unassign-course', studentId: DEMO, courseId }, { cookie: ADMIN_COOKIE });
-  T('temporary enrollment removed', u.status === 200 && u.json?.ok, `status=${u.status}`);
   await sbAnon.auth.signOut().catch(() => {});
+}
+// remove the throwaway student (profile cascades to student_accounts + enrollments)
+if (DEMO) {
+  const svc = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false }, realtime: { transport: ws } });
+  const { data: acc } = await svc.from('student_accounts').select('profile_id').eq('student_id', DEMO).maybeSingle();
+  if (acc?.profile_id) {
+    await svc.auth.admin.deleteUser(acc.profile_id).catch(() => {});
+    await svc.from('profiles').delete().eq('id', acc.profile_id);
+  }
+  const { data: still } = await svc.from('student_accounts').select('student_id').eq('student_id', DEMO).maybeSingle();
+  T('temporary demo student removed', !still, DEMO);
 }
 
 console.log('\n' + '='.repeat(64));

@@ -55,7 +55,7 @@ edu-portal/
 ├── .env.example                 # every environment variable, documented
 ├── scripts/
 │   ├── prepare.mjs              # build step: vendors libs + generates public/config.js
-│   └── smoke.mjs                # 45 assertions: module imports + DOM contract + flow-contract guards (confirmDialog, dates, aiPdf auth, pdf-update)
+│   └── smoke.mjs                # 49 assertions: module imports + DOM contract + flow-contract guards (confirmDialog, dates, aiPdf auth, pdf-update)
 ├── supabase/
 │   └── schema.sql               # COMPLETE schema: tables, indexes, RLS, RPCs, storage bucket
 ├── netlify/functions/
@@ -145,7 +145,7 @@ Local development:
 npm install
 cp .env.example .env         # fill in your values
 npx netlify dev              # http://localhost:8888 (uses netlify.toml redirects)
-npm run check                # 39-assertion smoke test
+npm run check                # 49-assertion smoke test
 ```
 
 ---

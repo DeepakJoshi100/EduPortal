@@ -87,27 +87,25 @@ export async function generateQuestions({ courseName, corpus, count, difficulty,
   if (!wantTypes.length) throw new HttpError(400, 'Choose at least one valid question type.');
 
   const rules = [
-    `Generate up to ${count} questions. ACCURACY IS MORE IMPORTANT THAN QUESTION COUNT: never invent, pad or force a question to reach the count — if the material cannot support ${count} good questions, return fewer.`,
+    `Generate exactly ${count} questions.`,
     `Question types (use ONLY these): ${wantTypes.join(', ')}.`,
     `Difficulty level: ${difficulty}.`,
     `Total test duration is ${durationMinutes} minutes — pace the depth/length of answers accordingly.`,
-    'SOURCE MATERIAL: use ONLY concepts, definitions, facts, examples, programs and exercises present in the supplied material. Never invent textbook facts, dates, names or definitions. Never build questions from headings, page numbers, table-of-contents entries, fragments or random words. Skip corrupted or unclear portions.',
-    'EVERY question must be grammatically correct, complete, specific, relevant to the chapter, test an identifiable learning objective, contain enough information to answer, and be free of duplicates or contradictions.',
-    'MCQ: exactly four meaningful options A-D; exactly ONE correct unless marked multiple-select; all distractors must be topically relevant (never random unrelated words); no ambiguity; correct_answer must equal the correct option text exactly.',
-    'FILL_BLANK: remove one meaningful term/value/concept from a complete sentence (never articles like "the"/"and"/"is"); one clearly intended answer; set correct_answer to the missing word/phrase (use | to separate acceptable alternatives).',
-    'TRUE_FALSE: one complete sentence stating one clear fact, verifiably true or false from the material; correct_answer "True" or "False"; if false, the explanation must contain the corrected statement.',
-    'Subjective (VSHORT/SHORT/LONG): a meaningful conceptual question about a concept the material actually explains; model answer must contain only points supported by that material, matched to the marks allotted.',
-    'Programming/OUTPUT/ERROR_FIND: verify the syntax and trace the expected output yourself before including the question; no missing headers or unexplained assumptions unless the question explicitly tests them.',
-    'Cover DIFFERENT topics across the material. No duplicates and no reworded repeats of the same concept.',
+    'Every question and answer MUST be supported by the supplied source material only.',
+    'Cover DIFFERENT topics across the material; do not repeat or rephrase the same concept twice.',
+    'No duplicate questions.',
+    'For MCQ include exactly 4 plausible options and set correct_answer to the exact text of the correct option.',
+    'For TRUE_FALSE set correct_answer to "True" or "False".',
+    'For FILL_BLANK set correct_answer to the missing word/phrase (use | to separate acceptable alternatives).',
+    'For subjective/programming/numerical types set correct_answer to a complete model answer (marking scheme).',
     'Set marks using: MCQ/TRUE_FALSE/FILL_BLANK/VSHORT = 1, SHORT/NUMERICAL/OUTPUT/ERROR_FIND = 2-3, LONG = 4-6, PROGRAMMING = 4-6.',
     'Set topic to a short topic label (e.g. "Loops", "Double Entry").',
     'Set source_pdf_title to one of the provided PDF titles and source_page to the page number where the content appears (best match).',
-    'Set explanation to a concise 1-2 sentence justification (for false T/F include the corrected statement; for MCQ say why the key is right).',
-    'MANDATORY TWO-STAGE SELF-CHECK before responding — Stage 1 question audit: complete, grammatical, meaningful, chapter-based, level-appropriate, no duplicates, enough information to answer. Stage 2 answer audit: factually correct per the material, answer key matches the options, explanations support the answers, marks appropriate. Rewrite or drop any question failing either check.',
+    'Set explanation to a concise 1-2 sentence justification/model solution.',
     subjectGuidance(courseName)
   ].join('\n');
 
-  const system = 'You are an expert academic examiner and strict question-paper setter for an online examination platform. You act as a professional examiner, not a random question generator: you only use the provided source material, never invent facts absent from it, and you never publish a question or answer that has not passed your own verification.';
+  const system = 'You are an expert academic question setter for an online examination platform. You only use the provided source material and never invent facts that are absent from it.';
   const user = `SOURCE MATERIAL (extracted from course PDFs):\n\n${corpus}\n\nRULES:\n${rules}\n\nRespond with JSON only: {"questions":[{"type":"MCQ","question":"...","options":["...","...","...","..."],"correct_answer":"...","marks":1,"topic":"...","explanation":"...","source_pdf_title":"...","source_page":1}]}`;
 
   let collected = [];
@@ -170,15 +168,13 @@ export function normaliseQuestions(list, wantTypes, count) {
     let options = null;
     if (type === 'MCQ') {
       options = (Array.isArray(q.options) ? q.options : []).map((o) => clean(o, 300)).filter(Boolean);
-      // strict paper rule: exactly four meaningful, unique options
-      if (options.length !== 4) continue;
-      if (new Set(options.map((o) => o.toLowerCase())).size !== 4) continue;
+      if (options.length < 2) continue; // require at least 2 real options
+      options = options.slice(0, 6);
     } else if (type === 'TRUE_FALSE') {
       options = ['True', 'False'];
     }
     let correct = cleanMultiline(q.correct_answer, 4000);
     if (!correct) continue;
-    if (type === 'FILL_BLANK' && correct.length < 2) continue;
     if (type === 'TRUE_FALSE') {
       const c = correct.toLowerCase();
       correct = /^(true|t|yes|1)$/i.test(c) ? 'True' : 'False';
