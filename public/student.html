@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Portal — EduPortal</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230ea15a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>S</text></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Not configured -->
+  <div id="setup-screen" class="setup-screen hidden" style="padding:0 18px">
+    <div class="card">
+      <div class="brand mb-2"><span class="logo">E</span><span>EduPortal Setup</span></div>
+      <h2 class="mb-1">Connect your Supabase project</h2>
+      <p class="muted">Run <code class="mono">supabase/schema.sql</code> in Supabase, then put your Project URL + Anon key in <code class="mono">public/config.js</code> (or set the Netlify build env vars and redeploy). See README.md.</p>
+      <button class="btn btn-primary mt-2" onclick="location.reload()">Reload</button>
+    </div>
+  </div>
+
+  <!-- Auth -->
+  <div id="auth-screen" class="auth-wrap hidden">
+    <aside class="auth-side" style="background:linear-gradient(150deg,#052e16,#14532d 45%,#0ea15a)">
+      <div>
+        <div class="brand" style="color:#fff"><span class="logo" style="background:rgba(255,255,255,.2)">E</span><span data-site-name>EduPortal</span></div>
+        <h2 class="mt-3">Student Learning Portal</h2>
+        <p>Read your assigned courses online, learn with an AI assistant built on your own study material, take tests and track your progress — everything saved permanently to your account.</p>
+        <ul>
+          <li><span class="tick">✓</span> Sequential PDF reading with saved progress</li>
+          <li><span class="tick">✓</span> AI study assistant with page-level citations</li>
+          <li><span class="tick">✓</span> AI practice tests from PDFs you have read</li>
+          <li><span class="tick">✓</span> Instant evaluated results with explanations</li>
+        </ul>
+      </div>
+      <p class="small" style="color:#b7e7cd">No self-registration approval? Accounts activate only after admin approval.</p>
+    </aside>
+    <main class="auth-main">
+      <div class="auth-box" style="max-width:460px">
+        <div class="row-between mb-2">
+          <div class="brand"><span class="logo">E</span><span data-site-name>EduPortal</span></div>
+          <button class="btn btn-ghost btn-icon" data-theme-toggle></button>
+        </div>
+
+        <div class="tabs mb-2" id="auth-tabs" style="width:100%">
+          <button class="active" data-tab="login" style="flex:1">Login</button>
+          <button data-tab="register" style="flex:1">Register</button>
+          <button data-tab="status" style="flex:1">Check status</button>
+        </div>
+
+        <!-- LOGIN -->
+        <div data-pane="login">
+          <h1>Welcome back</h1>
+          <p class="sub">Sign in with the Student ID given to you after approval.</p>
+          <div id="login-error" class="hidden"></div>
+          <form id="login-form" autocomplete="off">
+            <label class="field"><span>Student ID</span>
+              <input type="text" id="lg-id" placeholder="e.g. STU-2026-0001" required autocomplete="username" style="text-transform:uppercase"></label>
+            <label class="field"><span>Password</span>
+              <input type="password" id="lg-pw" placeholder="••••••••" required autocomplete="current-password"></label>
+            <button class="btn btn-success btn-block btn-lg" type="submit" id="lg-btn">Sign in</button>
+          </form>
+          <div class="auth-alt">First login? Your initial password is your Date of Birth in <b>DDMMYYYY</b> format — you will be asked to change it.</div>
+        </div>
+
+        <!-- REGISTER -->
+        <div data-pane="register" class="hidden">
+          <h1>Registration request</h1>
+          <p class="sub">Your account activates only after the administrator approves your request.</p>
+          <div id="reg-error" class="hidden"></div>
+          <div id="reg-success" class="hidden"></div>
+          <form id="reg-form" autocomplete="off">
+            <label class="field"><span>Full name</span>
+              <input type="text" id="rg-name" placeholder="RAHUL KUMAR SHARMA" required maxlength="80">
+              <span class="hint" style="display:block;margin-top:5px">Automatically converted to CAPITAL LETTERS with single spaces.</span></label>
+            <label class="field"><span>Date of birth</span>
+              <input type="date" id="rg-dob" required></label>
+            <div class="form-row">
+              <label class="field"><span>Initial password (your DOB)</span>
+                <input type="text" id="rg-pw" placeholder="DDMMYYYY" required inputmode="numeric" maxlength="8"></label>
+              <label class="field"><span>Confirm password</span>
+                <input type="text" id="rg-cfm" placeholder="DDMMYYYY" required inputmode="numeric" maxlength="8"></label>
+            </div>
+            <div class="hint">Your Date of Birth in DDMMYYYY format becomes your initial password (e.g. DOB 15/08/2005 → 15082005). You must change it on first login.</div>
+            <button class="btn btn-success btn-block btn-lg" type="submit" id="rg-btn">Submit Registration Request</button>
+          </form>
+          <div class="auth-alt">Already registered? <button class="link-btn" data-goto="status">Check your status</button></div>
+        </div>
+
+        <!-- STATUS -->
+        <div data-pane="status" class="hidden">
+          <h1>Check request status</h1>
+          <p class="sub">Enter the application number you received after registering.</p>
+          <div id="st-result"></div>
+          <form id="status-form" autocomplete="off">
+            <label class="field"><span>Application number</span>
+              <input type="text" id="st-app" placeholder="APP-2026-0001" required style="text-transform:uppercase"></label>
+            <button class="btn btn-outline btn-block" type="submit" id="st-btn">Check status</button>
+          </form>
+        </div>
+
+        <div class="auth-alt mt-3"><a href="/">← Back to home</a> · <a href="/admin">Admin login</a></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Force password change -->
+  <div id="pw-screen" class="auth-wrap hidden">
+    <main class="auth-main" style="grid-column:1/-1">
+      <div class="auth-box">
+        <div class="card">
+          <div class="ic" style="width:46px;height:46px;border-radius:12px;background:var(--warning-soft);color:var(--warning);display:grid;place-items:center;margin-bottom:12px">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h1 style="font-size:21px">Change your password</h1>
+          <p class="sub">You are signing in with your Date of Birth-based initial password. Set a new private password to continue.</p>
+          <div id="cp-error" class="hidden"></div>
+          <form id="cp-form" autocomplete="off">
+            <label class="field"><span>New password</span>
+              <input type="password" id="cp-new" placeholder="At least 8 characters" required minlength="8" autocomplete="new-password"></label>
+            <label class="field"><span>Confirm new password</span>
+              <input type="password" id="cp-cfm" placeholder="Repeat it" required minlength="8" autocomplete="new-password"></label>
+            <button class="btn btn-success btn-block btn-lg" type="submit" id="cp-btn">Set password &amp; continue</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- App -->
+  <div id="app-screen" class="hidden" style="min-height:100vh;display:flex;flex-direction:column">
+    <header class="topbar" style="position:sticky;top:0">
+      <div class="brand" style="font-size:15px"><span class="logo" style="width:30px;height:30px;font-size:14px">E</span><span data-site-name>EduPortal</span></div>
+      <nav class="pill-nav grow mobile-hide" id="nav" style="justify-content:center"></nav>
+      <div class="row" style="gap:8px">
+        <span class="badge indigo" id="me-name" title="Signed in as"></span>
+        <button class="btn btn-ghost btn-icon" data-theme-toggle></button>
+        <button class="btn btn-ghost btn-icon menu-btn" id="menu-btn" aria-label="Menu"></button>
+        <button class="btn btn-outline btn-sm" id="logout-btn">Logout</button>
+      </div>
+    </header>
+    <div class="row wrap" id="mobile-nav" style="display:none;padding:8px 14px;gap:6px;border-bottom:1px solid var(--border);background:var(--surface)"></div>
+    <main class="content" id="view" style="flex:1;padding-top:22px"></main>
+  </div>
+
+  <div id="toasts"></div>
+
+  <script src="config.js"></script>
+  <script src="js/theme-boot.js"></script>
+  <script src="vendor/supabase/umd/supabase.js"></script>
+  <script type="module" src="js/student.js"></script>
+</body>
+</html>

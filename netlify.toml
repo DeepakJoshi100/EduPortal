@@ -1,0 +1,60 @@
+[build]
+  command = "node scripts/prepare.mjs"
+  publish = "public"
+
+[functions]
+  node_bundler = "esbuild"
+  # pdfjs-dist is heavy and uses dynamic requires — serve it from node_modules
+  external_node_modules = ["pdfjs-dist"]
+  included_files = ["node_modules/pdfjs-dist/**"]
+
+[functions.environment]
+  NODE_OPTIONS = "--max-old-space-size=2048"
+
+# ---- Pretty API routes -> Netlify Functions (must precede the SPA fallback) ----
+[[redirects]]
+  from = "/api/auth-admin"
+  to = "/.netlify/functions/auth-admin"
+  status = 200
+
+[[redirects]]
+  from = "/api/auth-student"
+  to = "/.netlify/functions/auth-student"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin"
+  to = "/.netlify/functions/admin"
+  status = 200
+
+[[redirects]]
+  from = "/api/student"
+  to = "/.netlify/functions/student"
+  status = 200
+
+[[redirects]]
+  from = "/api/ai-pdf"
+  to = "/.netlify/functions/ai-pdf"
+  status = 200
+
+[[redirects]]
+  from = "/api/ai-test"
+  to = "/.netlify/functions/ai-test"
+  status = 200
+
+# ---- Page routes (refresh-safe, no routing errors) ----
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200
+
+[[redirects]]
+  from = "/student"
+  to = "/student.html"
+  status = 200
+
+# ---- SPA fallback (last rule wins for everything else) ----
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

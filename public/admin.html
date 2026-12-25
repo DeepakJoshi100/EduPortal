@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — EduPortal</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f46e5'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>A</text></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Not-configured screen -->
+  <div id="setup-screen" class="setup-screen hidden" style="padding:0 18px">
+    <div class="card">
+      <div class="brand mb-2"><span class="logo">E</span><span>EduPortal Setup</span></div>
+      <h2 class="mb-1">Connect your Supabase project</h2>
+      <p class="muted">The application is installed but not yet configured. Do these three things:</p>
+      <ol style="color:var(--text-2);line-height:2;padding-left:20px">
+        <li>Create a project at <a href="https://supabase.com" target="_blank" rel="noopener">supabase.com</a> and run <code class="mono">supabase/schema.sql</code> in the SQL Editor.</li>
+        <li>Copy the Project URL and Anon key into <code class="mono">public/config.js</code> (or set them as Netlify build env vars <code class="mono">SUPABASE_URL</code> / <code class="mono">SUPABASE_ANON_KEY</code> and redeploy).</li>
+        <li>Set the server environment variables listed in <code class="mono">README.md</code> (service-role key, admin bootstrap, OpenAI key).</li>
+      </ol>
+      <button class="btn btn-primary mt-2" onclick="location.reload()">I have configured it — Reload</button>
+    </div>
+  </div>
+
+  <!-- Admin login -->
+  <div id="login-screen" class="auth-wrap hidden">
+    <aside class="auth-side">
+      <div>
+        <div class="brand" style="color:#fff"><span class="logo">E</span><span data-site-name>EduPortal</span></div>
+        <h2 class="mt-3">Administrator Console</h2>
+        <p>Full control over courses, PDFs, student approvals, AI processing, examinations and results.</p>
+        <ul>
+          <li><span class="tick">✓</span> Approve or reject student registrations</li>
+          <li><span class="tick">✓</span> Upload PDFs &amp; run AI knowledge extraction</li>
+          <li><span class="tick">✓</span> Generate and assign AI examinations</li>
+          <li><span class="tick">✓</span> Analytics, audit logs and download centre</li>
+        </ul>
+      </div>
+      <p class="small" style="color:#9aa0e8">Secured with server-validated sessions · Passwords are never stored in readable form</p>
+    </aside>
+    <main class="auth-main">
+      <div class="auth-box">
+        <div class="row-between mb-2">
+          <h1>Admin Login</h1>
+          <button class="btn btn-ghost btn-icon" data-theme-toggle title="Toggle theme"></button>
+        </div>
+        <p class="sub">Sign in with your Admin User ID and password.</p>
+        <div id="login-error" class="hidden"></div>
+        <form id="login-form" autocomplete="off">
+          <label class="field"><span>Admin User ID</span>
+            <input type="text" id="lg-id" placeholder="e.g. ADMIN001" required autocomplete="username"></label>
+          <label class="field"><span>Password</span>
+            <input type="password" id="lg-pw" placeholder="••••••••" required autocomplete="current-password"></label>
+          <button class="btn btn-primary btn-block btn-lg" type="submit" id="lg-btn">Sign in to Dashboard</button>
+        </form>
+        <div class="auth-alt"><a href="/">← Back to home</a></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Main application -->
+  <div id="app" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <button class="sidebar-close" id="sb-close" aria-label="Close menu">&times;</button>
+      <div class="brand"><span class="logo">E</span><span data-site-name>EduPortal</span></div>
+      <nav id="nav">
+        <button data-view="dashboard" class="active"></button>
+        <div class="sep">Content</div>
+        <button data-view="courses"></button>
+        <button data-view="pdfs"></button>
+        <button data-view="ai"></button>
+        <div class="sep">People</div>
+        <button data-view="students"></button>
+        <button data-view="requests"></button>
+        <button data-view="assignments"></button>
+        <div class="sep">Examinations</div>
+        <button data-view="tests"></button>
+        <button data-view="results"></button>
+        <button data-view="analytics"></button>
+        <div class="sep">System</div>
+        <button data-view="downloads"></button>
+        <button data-view="settings"></button>
+        <button data-view="logout" class="danger-item"></button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="who" id="admin-name">Administrator</div>
+        <button class="btn btn-outline btn-sm btn-block" id="logout-btn" style="border-color:#3a3f68;color:#c9cdf3">Logout</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="btn btn-ghost btn-icon menu-btn" id="menu-btn" aria-label="Open menu"></button>
+        <div class="grow">
+          <h1 id="page-title">Dashboard</h1>
+          <div class="crumb" id="page-crumb">Overview of your institute</div>
+        </div>
+        <button class="btn btn-ghost btn-icon" data-theme-toggle title="Toggle theme"></button>
+        <button class="btn btn-outline btn-sm" id="top-requests" title="Pending registration requests">
+          Requests <span class="badge amber" id="req-count">0</span>
+        </button>
+      </header>
+      <main class="content" id="view"></main>
+    </div>
+  </div>
+
+  <div id="toasts"></div>
+
+  <script src="config.js"></script>
+  <script src="js/theme-boot.js"></script>
+  <script src="vendor/supabase/umd/supabase.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
